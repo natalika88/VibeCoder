@@ -72,9 +72,6 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:18px;}
 nav ul{display:flex;gap:30px;list-style:none;}
 nav a{text-decoration:none;color:#cbd5e1;transition:0.3s;}
 nav a:hover{color:white;}
-.switcher{display:flex;gap:6px;background:rgba(17,24,39,0.8);border:1px solid rgba(148,163,184,0.25);border-radius:10px;padding:4px;}
-.switch-btn{border:none;background:transparent;color:#cbd5e1;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;}
-.switch-btn.active{background:#334155;color:#fff;}
 .badge{display:inline-block;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:0.4px;text-transform:uppercase;background:rgba(167,139,250,0.18);border:1px solid rgba(167,139,250,0.45);color:#c7d2fe;margin-bottom:20px;}
 .hero{padding-top:170px;padding-bottom:110px;text-align:center;background:radial-gradient(circle at 20% 10%, rgba(167,139,250,0.18), transparent 55%),radial-gradient(circle at 85% 60%, rgba(34,211,238,0.13), transparent 52%);}
 .hero h1{font-size:60px;line-height:1.1;margin-bottom:20px;}
@@ -164,6 +161,30 @@ input::placeholder,textarea::placeholder{color:#94a3b8;}
 .contact-note a{color:#c7d2fe;text-decoration:none;border-bottom:1px dashed rgba(199,210,254,0.6);transition:0.25s;}
 .contact-note a:hover{color:#f0abfc;border-bottom-color:rgba(240,171,252,0.9);}
 footer{text-align:center;padding:40px;color:#64748b;}
+.tg-fab{
+  position:fixed;
+  right:22px;
+  bottom:22px;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#2aabee,#229ed9);
+  box-shadow:0 14px 30px rgba(34,158,217,0.45);
+  z-index:30;
+  transition:transform 0.25s, box-shadow 0.25s;
+}
+.tg-fab:hover{
+  transform:translateY(-4px) scale(1.04);
+  box-shadow:0 18px 36px rgba(34,158,217,0.55);
+}
+.tg-fab svg{
+  width:28px;
+  height:28px;
+  fill:#fff;
+}
 
 /* Глобально применяем стеклянный стиль опроса к карточным блокам сайта */
 .card,
@@ -273,6 +294,7 @@ nav ul{gap:14px;font-size:14px;flex-wrap:wrap;justify-content:center;}
 .option-row{padding:14px 14px;gap:12px;}
 .option-count{width:70px;font-size:24px;}
 .option-bar-outer{width:150px;}
+.tg-fab{right:14px;bottom:14px;width:54px;height:54px;}
 }
 .hero{position:relative;}
 </style>
@@ -285,199 +307,89 @@ nav ul{gap:14px;font-size:14px;flex-wrap:wrap;justify-content:center;}
 <div class="nav-left">
 <div class="logo">VibeCoder</div>
 <ul>
-<li><a href="#services" data-i18n="navServices">Услуги</a></li>
-<li><a href="#portfolio" data-i18n="navPortfolio">Проекты</a></li>
-<li><a href="#pricing" data-i18n="navPricing">Цены</a></li>
-<li><a href="#faq" data-i18n="navFaq">FAQ</a></li>
-<li><a href="#contact" data-i18n="navContact">Контакты</a></li>
+<li><a href="#services">Услуги</a></li>
+<li><a href="#portfolio">Проекты</a></li>
+<li><a href="#process">Как работаем</a></li>
+<li><a href="#about">Обо мне</a></li>
+<li><a href="#contact">Контакты</a></li>
 </ul>
 </div>
 <div class="nav-right">
-<div class="switcher" aria-label="Язык">
-<button id="lang-ru" class="switch-btn active" type="button">RU</button>
-<button id="lang-en" class="switch-btn" type="button">EN</button>
-</div>
-<div class="switcher" aria-label="Валюта">
-<button id="currency-rub" class="switch-btn active" type="button">₽</button>
-<button id="currency-usd" class="switch-btn" type="button">$</button>
-</div>
-<a class="btn" href="#contact" data-i18n="headerCta">Старт проекта</a>
+<a class="btn" href="#contact">Обсудить задачу</a>
 </div>
 </nav>
 </div>
 </header>
+<section class="hero">
+<div class="container">
+<h1>Сделаю для вас сайт или сервис, который <span>сэкономит время и упростит работу</span></h1>
+<p>Без сложных процессов и непонятных терминов. Быстро, функционально и без лишних затрат.</p>
+<div class="hero-actions">
+<a href="#contact" class="btn">Обсудить задачу</a>
+</div>
+</div>
+</section>
 <section id="services">
 <div class="container">
-<h2 class="section-title" data-i18n="servicesTitle">Что я делаю</h2>
+<h2 class="section-title">Чем я могу помочь</h2>
 <div class="grid">
-<div class="card"><h3>Landing Pages</h3><p data-i18n="servicesCard1">Современные продающие лендинги для стартапов и бизнеса.</p></div>
-<div class="card"><h3>Web Apps</h3><p data-i18n="servicesCard2">Создание MVP, SaaS и AI приложений.</p></div>
-<div class="card"><h3>Automation</h3><p data-i18n="servicesCard3">Боты, API интеграции и автоматизация процессов.</p></div>
+<div class="card"><h3>Нужен сайт</h3><p>Сделаю простой и понятный сайт, который будет привлекать клиентов.</p></div>
+<div class="card"><h3>Много ручной работы</h3><p>Настрою автоматизацию, чтобы вы тратили меньше времени на рутину.</p></div>
+<div class="card"><h3>Есть идея</h3><p>Помогу быстро сделать рабочую версию и проверить её.</p></div>
 </div>
 </div>
 </section>
 <section id="portfolio">
 <div class="container">
-<h2 class="section-title" data-i18n="portfolioTitle">Проекты</h2>
+<h2 class="section-title">Примеры задач</h2>
 <div class="portfolio">
-<div class="project"><h3>Task Manager</h3><p data-i18n="project1">AI-ассистент управления задачами.</p><span class="project-meta">+38% к выполнению задач</span></div>
-<div class="project"><h3>Finance Tracker</h3><p data-i18n="project2">Приложение для контроля бюджета.</p><span class="project-meta">MVP за 4 дня</span></div>
-<div class="project"><h3>SaaS Dashboard</h3><p data-i18n="project3">Панель аналитики для стартапа.</p><span class="project-meta">Интеграция 6 API</span></div>
+<div class="project"><h3>Сайт для услуг</h3><p>Клиенты оставляют заявки прямо с сайта.</p></div>
+<div class="project"><h3>Учёт финансов</h3><p>Простой инструмент для контроля доходов и расходов.</p></div>
+<div class="project"><h3>Заявки без ручной работы</h3><p>Все заявки приходят автоматически.</p></div>
 </div>
 </div>
 </section>
 <section class="process" id="process">
 <div class="container">
-<h2 class="section-title" data-i18n="processTitle">Как проходит работа</h2>
+<h2 class="section-title">Как мы работаем</h2>
 <div class="steps">
-<div class="step"><div class="step-number">1</div><h3 data-i18n="step1Title">Бриф и цель</h3><p data-i18n="step1Text">Уточняем задачу, аудиторию и метрики успеха. Фиксируем, что делаем в первой версии.</p></div>
-<div class="step"><div class="step-number">2</div><h3 data-i18n="step2Title">Прототип за 24-48ч</h3><p data-i18n="step2Text">Показываю первую рабочую версию, чтобы быстро собрать обратную связь и не терять время.</p></div>
-<div class="step"><div class="step-number">3</div><h3 data-i18n="step3Title">Разработка и интеграции</h3><p data-i18n="step3Text">Дорабатываю дизайн, логику, подключаю API, оплату, формы, аналитику и нужные сервисы.</p></div>
-<div class="step"><div class="step-number">4</div><h3 data-i18n="step4Title">Запуск и поддержка</h3><p data-i18n="step4Text">Публикация, базовое SEO, проверка скорости и помощь с улучшениями после релиза.</p></div>
+<div class="step"><div class="step-number">1</div><h3>Обсуждаем</h3><p>Вы рассказываете задачу — я предлагаю решение.</p></div>
+<div class="step"><div class="step-number">2</div><h3>Делаю основу</h3><p>Вы быстро видите первый результат.</p></div>
+<div class="step"><div class="step-number">3</div><h3>Улучшаем</h3><p>Делаем удобно, понятно и красиво.</p></div>
+<div class="step"><div class="step-number">4</div><h3>Запускаем</h3><p>Вы получаете готовый инструмент для работы.</p></div>
 </div>
 </div>
 </section>
-<section id="pricing">
+<section id="about">
 <div class="container">
-<h2 class="section-title" data-i18n="pricingTitle">Стоимость</h2>
-<div class="pricing">
+<h2 class="section-title">Обо мне</h2>
 <div class="price-card">
-<h3>Landing</h3>
-<div class="price" data-price="landing">30 000 ₽</div>
-<p data-i18n="landingDesc">Современный лендинг</p>
-<ul><li data-i18n="landing1">1 страница + форма заявок</li><li data-i18n="landing2">Адаптив под мобильные</li><li data-i18n="landing3">Базовое SEO и аналитика</li></ul>
-</div>
-<div class="price-card">
-<h3>Website</h3>
-<div class="price" data-price="website">80 000 ₽</div>
-<p data-i18n="websiteDesc">Полноценный сайт</p>
-<ul><li data-i18n="website1">До 5 страниц</li><li data-i18n="website2">CMS или удобное редактирование</li><li data-i18n="website3">Интеграция с мессенджерами</li></ul>
-</div>
-<div class="price-card">
-<h3>Web App</h3>
-<div class="price" data-price="webapp">от 200 000 ₽</div>
-<p data-i18n="webappDesc">MVP или SaaS</p>
-<ul><li data-i18n="webapp1">Авторизация и личный кабинет</li><li data-i18n="webapp2">Интеграции API и AI-функции</li><li data-i18n="webapp3">Деплой и техподдержка на старте</li></ul>
-<p class="price-note" data-i18n="priceNote">Точная стоимость после короткого брифа.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="faq">
-<div class="container">
-<h2 class="section-title" data-i18n="faqTitle">Частые вопросы</h2>
-<div class="faq">
-<details><summary data-i18n="faq1q">Можно ли запуститься очень быстро?</summary><p data-i18n="faq1a">Да. Обычно первый рабочий прототип готов за 24-48 часов, а MVP - от 3 до 10 дней в зависимости от объема.</p></details>
-<details><summary data-i18n="faq2q">Ты работаешь по предоплате?</summary><p data-i18n="faq2a">Да, стандартно 50% предоплата и 50% после сдачи. Для крупных задач делим на этапы с понятными результатами.</p></details>
-<details><summary data-i18n="faq3q">Что если у меня только идея без ТЗ?</summary><p data-i18n="faq3a">Это нормально. Помогу сформулировать структуру, приоритеты и минимальный набор функций для запуска.</p></details>
+<p>Меня зовут Natalika. Я помогаю делать сайты и сервисы, которые реально упрощают работу. Без лишней сложности — просто, быстро и по делу.</p>
 </div>
 </div>
 </section>
 <section id="contact" class="contact">
 <div class="container">
-<h2 class="section-title" data-i18n="contactTitle">Обсудить проект</h2>
+<h2 class="section-title">Хотите упростить работу?</h2>
+<p class="contact-note" style="margin-top:0;margin-bottom:20px;">Напишите мне — предложу простое решение под вашу задачу.</p>
 <form id="form">
-<input type="text" name="name" placeholder="Ваше имя" data-i18n-placeholder="namePlaceholder" required>
-<input type="email" name="email" placeholder="Email" data-i18n-placeholder="emailPlaceholder" required>
-<textarea name="message" placeholder="Опишите ваш проект" data-i18n-placeholder="messagePlaceholder" required></textarea>
-<button type="submit" class="btn" data-i18n="sendBtn">Отправить</button>
+<input type="text" name="name" placeholder="Ваше имя" required>
+<input type="email" name="email" placeholder="Email" required>
+<textarea name="message" placeholder="Опишите вашу задачу" required></textarea>
+<button type="submit" class="btn">Отправить</button>
 </form>
-<p class="contact-note" data-i18n="contactNote">Или напиши в Telegram: @vibecoder | <a href="tel:88000000000">88000000000</a></p>
+<p class="contact-note">Или позвоните: <a href="tel:+10000000000">+1 000 000 0000</a></p>
 </div>
 </section>
-<footer><p data-i18n="footerText">© 2026 VibeCoder. Разработка сайтов и AI-продуктов.</p></footer>
+<footer><p>© 2026 Natalika</p></footer>
+<a class="tg-fab" href="https://t.me/NataliaAI288" target="_blank" rel="noopener noreferrer" aria-label="Написать мне в Телеграм">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M9.78 18.65c-.4 0-.33-.15-.47-.53l-1.2-3.95L17.9 8.3"></path>
+<path d="M9.78 18.65c.31 0 .45-.14.62-.3l1.68-1.63-2.1-1.27"></path>
+<path d="M9.98 15.45l5.08 3.75c.58.32 1 .15 1.14-.54L18.9 5.97c.21-.85-.33-1.23-.89-.98L2.13 11.12c-1.08.43-1.07 1.03-.2 1.3l4.07 1.27L15.3 7.8c.44-.27.84-.12.5.17"></path>
+</svg>
+</a>
 <script>
-const state = { lang: 'ru', currency: 'rub' };
-
-const i18n = {
-ru: {
-navServices: 'Услуги', navPortfolio: 'Проекты', navPricing: 'Цены', navFaq: 'FAQ', navContact: 'Контакты',
-headerCta: 'Старт проекта', badge: 'AI-разработка под ключ',
-heroTitle: 'Создаю <span>AI-приложения и сайты</span> быстрее чем обычная разработка',
-heroSubtitle: 'Помогаю стартапам и бизнесу запускать продукты за дни, а не месяцы. От идеи и структуры до запуска и первых заявок.',
-heroCtaPrimary: 'Обсудить проект', heroCtaSecondary: 'Смотреть кейсы',
-statProjects: 'проектов', statSpeed: 'быстрее разработка', statMvp: 'средний MVP',
-surveyTitle: 'Для чего твои одноклассники используют нейросети?*',
-surveyOption1: 'Чаще для учебы',
-surveyOption2: 'Для учебы, развлечения, хобби и саморазвития в равной мере',
-surveyOption3: 'Чаще для развлечения, хобби и саморазвития',
-surveyOption4: 'Затрудняюсь ответить',
-servicesTitle: 'Что я делаю', servicesCard1: 'Современные продающие лендинги для стартапов и бизнеса.', servicesCard2: 'Создание MVP, SaaS и AI приложений.', servicesCard3: 'Боты, API интеграции и автоматизация процессов.',
-portfolioTitle: 'Проекты', project1: 'AI-ассистент управления задачами.', project2: 'Приложение для контроля бюджета.', project3: 'Панель аналитики для стартапа.',
-processTitle: 'Как проходит работа', step1Title: 'Бриф и цель', step1Text: 'Уточняем задачу, аудиторию и метрики успеха. Фиксируем, что делаем в первой версии.', step2Title: 'Прототип за 24-48ч', step2Text: 'Показываю первую рабочую версию, чтобы быстро собрать обратную связь и не терять время.', step3Title: 'Разработка и интеграции', step3Text: 'Дорабатываю дизайн, логику, подключаю API, оплату, формы, аналитику и нужные сервисы.', step4Title: 'Запуск и поддержка', step4Text: 'Публикация, базовое SEO, проверка скорости и помощь с улучшениями после релиза.',
-pricingTitle: 'Стоимость', landingDesc: 'Современный лендинг', landing1: '1 страница + форма заявок', landing2: 'Адаптив под мобильные', landing3: 'Базовое SEO и аналитика', websiteDesc: 'Полноценный сайт', website1: 'До 5 страниц', website2: 'CMS или удобное редактирование', website3: 'Интеграция с мессенджерами', webappDesc: 'MVP или SaaS', webapp1: 'Авторизация и личный кабинет', webapp2: 'Интеграции API и AI-функции', webapp3: 'Деплой и техподдержка на старте', priceNote: 'Точная стоимость после короткого брифа.',
-faqTitle: 'Частые вопросы', faq1q: 'Можно ли запуститься очень быстро?', faq1a: 'Да. Обычно первый рабочий прототип готов за 24-48 часов, а MVP - от 3 до 10 дней в зависимости от объема.', faq2q: 'Ты работаешь по предоплате?', faq2a: 'Да, стандартно 50% предоплата и 50% после сдачи. Для крупных задач делим на этапы с понятными результатами.', faq3q: 'Что если у меня только идея без ТЗ?', faq3a: 'Это нормально. Помогу сформулировать структуру, приоритеты и минимальный набор функций для запуска.',
-contactTitle: 'Обсудить проект', namePlaceholder: 'Ваше имя', emailPlaceholder: 'Email', messagePlaceholder: 'Опишите ваш проект', sendBtn: 'Отправить', contactNote: 'Или напиши в Telegram: @vibecoder | <a href="tel:88000000000">88000000000</a>', footerText: '© 2026 VibeCoder. Разработка сайтов и AI-продуктов.',
-alertFill: 'Пожалуйста, заполните все поля.', alertThanks: 'Спасибо! Заявка принята, скоро свяжусь с вами.'
-},
-en: {
-navServices: 'Services', navPortfolio: 'Projects', navPricing: 'Pricing', navFaq: 'FAQ', navContact: 'Contact',
-headerCta: 'Start Project', badge: 'Full-cycle AI development',
-heroTitle: 'I build <span>AI apps and websites</span> faster than traditional development',
-heroSubtitle: 'I help startups and businesses launch products in days, not months. From idea and structure to launch and first leads.',
-heroCtaPrimary: 'Discuss project', heroCtaSecondary: 'View cases',
-statProjects: 'projects', statSpeed: 'faster development', statMvp: 'average MVP',
-surveyTitle: 'What do your classmates use AI for?*',
-surveyOption1: 'More for studying',
-surveyOption2: 'For studying, entertainment, hobbies and self-development in equal measure',
-surveyOption3: 'More for entertainment, hobbies and self-development',
-surveyOption4: 'Not sure / Hard to answer',
-servicesTitle: 'What I do', servicesCard1: 'Modern high-converting landing pages for startups and businesses.', servicesCard2: 'MVP, SaaS and AI web app development.', servicesCard3: 'Bots, API integrations and process automation.',
-portfolioTitle: 'Projects', project1: 'AI assistant for task management.', project2: 'App for budget control.', project3: 'Analytics dashboard for a startup.',
-processTitle: 'How we work', step1Title: 'Brief and goals', step1Text: 'We clarify your task, audience and success metrics. Then define the first version scope.', step2Title: 'Prototype in 24-48h', step2Text: 'I show the first working version quickly to collect feedback and save time.', step3Title: 'Development and integrations', step3Text: 'I refine design and logic, connect APIs, payments, forms, analytics and required services.', step4Title: 'Launch and support', step4Text: 'Production release, basic SEO, speed checks and support after launch.',
-pricingTitle: 'Pricing', landingDesc: 'Modern landing page', landing1: '1 page + lead form', landing2: 'Mobile responsive layout', landing3: 'Basic SEO and analytics', websiteDesc: 'Full website', website1: 'Up to 5 pages', website2: 'CMS or easy editing', website3: 'Messenger integrations', webappDesc: 'MVP or SaaS', webapp1: 'Auth and user account', webapp2: 'API integrations and AI features', webapp3: 'Deployment and launch support', priceNote: 'Final price is confirmed after a short brief.',
-faqTitle: 'Frequently asked questions', faq1q: 'Can we launch really fast?', faq1a: 'Yes. Usually the first working prototype is ready in 24-48 hours, and MVP takes 3-10 days depending on scope.', faq2q: 'Do you work with prepayment?', faq2a: 'Yes, typically 50% upfront and 50% after delivery. Large projects are split into clear milestones.', faq3q: 'What if I only have an idea and no specs?', faq3a: 'That is fine. I will help define structure, priorities and the minimum feature set for launch.',
-contactTitle: 'Discuss your project', namePlaceholder: 'Your name', emailPlaceholder: 'Email', messagePlaceholder: 'Describe your project', sendBtn: 'Send', contactNote: 'Or message me on Telegram: @vibecoder | <a href="tel:88000000000">88000000000</a>', footerText: '© 2026 VibeCoder. Websites and AI product development.',
-alertFill: 'Please fill in all fields.', alertThanks: 'Thanks! Your request was sent. I will contact you soon.'
-}
-};
-
-const prices = {
-rub: { landing: '30 000 ₽', website: '80 000 ₽', webapp: 'от 200 000 ₽' },
-usd: { landing: '$300', website: '$800', webapp: 'from $2000' }
-};
-
-function setActiveButton(groupPrefix, value) {
-document.querySelectorAll(`[id^="${groupPrefix}"]`).forEach(btn => btn.classList.remove('active'));
-const active = document.getElementById(`${groupPrefix}${value}`);
-if (active) active.classList.add('active');
-}
-
-function applyLanguage(lang) {
-state.lang = lang;
-document.documentElement.lang = lang;
-const dict = i18n[lang];
-document.querySelectorAll('[data-i18n]').forEach(el => {
-const key = el.getAttribute('data-i18n');
-if (dict[key] !== undefined) el.innerHTML = dict[key];
-});
-document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-const key = el.getAttribute('data-i18n-placeholder');
-if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
-});
-setActiveButton('lang-', lang);
-}
-
-function applyCurrency(currency) {
-state.currency = currency;
-const dict = prices[currency];
-document.querySelectorAll('[data-price]').forEach(el => {
-const key = el.getAttribute('data-price');
-if (dict[key] !== undefined) el.textContent = dict[key];
-});
-setActiveButton('currency-', currency);
-}
-
-function setLanguage(lang) {
-applyLanguage(lang);
-applyCurrency(lang === 'ru' ? 'rub' : 'usd');
-}
-
-document.getElementById('lang-ru').addEventListener('click', () => setLanguage('ru'));
-document.getElementById('lang-en').addEventListener('click', () => setLanguage('en'));
-document.getElementById('currency-rub').addEventListener('click', () => applyCurrency('rub'));
-document.getElementById('currency-usd').addEventListener('click', () => applyCurrency('usd'));
-
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 anchor.addEventListener('click', function (e) {
 e.preventDefault();
@@ -486,22 +398,21 @@ if (target) target.scrollIntoView({ behavior:'smooth' });
 });
 });
 
-document.getElementById('form').addEventListener('submit', function(e){
+document.getElementById('form').addEventListener('submit', function (e) {
 e.preventDefault();
 const form = e.currentTarget;
 const name = form.querySelector('input[name="name"]').value.trim();
 const email = form.querySelector('input[name="email"]').value.trim();
 const message = form.querySelector('textarea[name="message"]').value.trim();
-const dict = i18n[state.lang];
+
 if (!name || !email || !message) {
-alert(dict.alertFill);
+alert('Пожалуйста, заполните все поля.');
 return;
 }
-alert(dict.alertThanks);
+
+alert('Спасибо! Заявка принята, скоро свяжусь с вами.');
 form.reset();
 });
-
-setLanguage('ru');
 </script>
 </body>
 </html>
